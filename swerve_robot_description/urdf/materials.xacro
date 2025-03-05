@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <material name="red">
+    <color rgba="1 0 0 1" />
+  </material>
+
+  <material name="green">
+    <color rgba="0 1 0 1" />
+  </material>
+
+  <material name="blue">
+    <color rgba="0 0 1 1" />
+  </material>
+
+  <material name="black">
+    <color rgba="0 0 0 1" />
+  </material>
+
+  <material name="white">
+    <color rgba="1 1 1 1" />
+  </material>
+
+  <material name="yellow">
+    <color rgba="1 1 0 1" />
+  </material>
+
+  <material name="grey">
+    <color rgba="0.5 0.5 0.5 1" />
+  </material>
+
+  <!-- <gazebo reference="base_link">
+    <material>Gazebo/White</material>
+  </gazebo>
+  <gazebo reference="base_plate__v2_1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="base_plate__v2__1__1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="base_plate__v2__2__1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="base_plate__v2__3__1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1_1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__1__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__2__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__3__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__4__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__5__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__6__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__7__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel_support_v1_1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel_support_v1__1__1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel_support_v1__2__1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel_support_v1__3__1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel__v1_1">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="wheel__v1__1__1">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="wheel__v1__2__1">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="wheel__v1__3__1">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="wheel_grip__v1_1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel_grip__v1__1__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel_grip__v1__3__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel_grip__v1__2__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="front_dir_tag_v2_1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="Upper_plate_v2_1">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  <gazebo reference="lidar_camera_support_link">
+    <material>Gazebo/Blue</material>
+  </gazebo> -->
+
+  <gazebo reference="base_link">
+    <material>Gazebo/White</material>
+  </gazebo>
+  <gazebo reference="base_plate__v2__2__1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="base_plate__v2__1__1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="base_plate__v2__3__1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="base_plate__v2_1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__2__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__3__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__4__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__5__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__6__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__7__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1_1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="drive_motor__v1__1__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel_support__v1__3__1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel_support__v1__2__1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel_support__v1_1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel_support__v1__1__1">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="wheel__v1__2__1">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="wheel__v1__3__1">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="wheel__v1__1__1">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="wheel__v1_1">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="wheel_grip__v1__3__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel_grip__v1__2__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel_grip__v1_1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="wheel_grip__v1__1__1">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="Upper_plate_v2_1">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  <gazebo reference="lidar_camera_support_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="robot_chassis_v1_1">
+    <material>Gazebo/White</material>
+  </gazebo>
+
+</robot>

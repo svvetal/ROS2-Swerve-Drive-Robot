@@ -1,0 +1,896 @@
+<?xml version="1.0"?>
+<robot name="robot"
+  xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Start GZ or Ignition depending on ROS 2 Version -->
+  <xacro:arg name="is_ignition" default="true" />
+
+  <xacro:include filename="$(find swerve_robot_description)/urdf/materials.xacro" />
+
+  <!-- Include Gazebo Parameters -->
+  <xacro:include filename="$(find swerve_robot_description)/urdf/robot.gazebo.xacro" />
+
+  <!-- Include ros2_control Plugins -->
+  <xacro:include filename="$(find swerve_robot_description)/urdf/swerve_robot_ros2_control.xacro" />
+
+  <!-- Add Realsense Camera Model -->
+  <!-- <xacro:include filename="$(find swerve_robot_description)/urdf/test_d435_camera.urdf.xacro"/> -->
+  <xacro:include filename="$(find swerve_robot_description)/urdf/_d435.urdf.xacro" />
+
+  <link name="base_footprint" />
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.21940869022044548 0.0038272353166360117 0.009500000000000008" rpy="0 0 0" />
+      <mass value="8.433537599999951" />
+      <inertia ixx="0.268378" iyy="0.268378" izz="0.536248" ixy="-0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_link.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="white" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_link.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="base_plate__v2_1">
+    <inertial>
+      <origin xyz="0.07979086743216221 0.07979141252835448 0.00028956753870451254" rpy="0 0 0" />
+      <mass value="1.247407529178064" />
+      <inertia ixx="0.002145" iyy="0.002145" izz="0.004254" ixy="0.000111" iyz="1e-06" ixz="1e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0.030591 0.246173 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_plate__v2_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="red" />
+    </visual>
+    <collision>
+      <origin xyz="0.030591 0.246173 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_plate__v2_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="base_plate__v2__1__1">
+    <inertial>
+      <origin xyz="0.07979086743216784 -0.07979094189507618 0.00028956753870451254" rpy="0 0 0" />
+      <mass value="1.247407529178064" />
+      <inertia ixx="0.002145" iyy="0.002145" izz="0.004254" ixy="-0.000111" iyz="-1e-06" ixz="1e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0.030591 -0.253827 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_plate__v2__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="red" />
+    </visual>
+    <collision>
+      <origin xyz="0.030591 -0.253827 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_plate__v2__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="base_plate__v2__2__1">
+    <inertial>
+      <origin xyz="-0.07979148699127359 0.07979141252835231 0.00028956753870451254" rpy="0 0 0" />
+      <mass value="1.247407529178064" />
+      <inertia ixx="0.002145" iyy="0.002145" izz="0.004254" ixy="-0.000111" iyz="1e-06" ixz="-1e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.469409 0.246173 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_plate__v2__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="red" />
+    </visual>
+    <collision>
+      <origin xyz="-0.469409 0.246173 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_plate__v2__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="base_plate__v2__3__1">
+    <inertial>
+      <origin xyz="-0.0797914869912682 -0.07979094189508201 0.0002895675387045091" rpy="0 0 0" />
+      <mass value="1.247407529178064" />
+      <inertia ixx="0.002145" iyy="0.002145" izz="0.004254" ixy="0.000111" iyz="-1e-06" ixz="-1e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.469409 -0.253827 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_plate__v2__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="red" />
+    </visual>
+    <collision>
+      <origin xyz="-0.469409 -0.253827 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/base_plate__v2__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="drive_motor__v1_1">
+    <inertial>
+      <origin xyz="-3.097795502268741e-07 2.353166376201088e-07 0.031227027027026982" rpy="0 0 0" />
+      <mass value="1.425743103492431" />
+      <inertia ixx="0.000961" iyy="0.000961" izz="0.000626" ixy="-0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.019409 0.196173 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.019409 0.196173 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="drive_motor__v1__1__1">
+    <inertial>
+      <origin xyz="-3.097795497480904e-07 2.3531663695397498e-07 0.031227027027026996" rpy="0 0 0" />
+      <mass value="1.425743103492431" />
+      <inertia ixx="0.000961" iyy="0.000961" izz="0.000626" ixy="0.0" iyz="-0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.084409 0.131173 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.084409 0.131173 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="drive_motor__v1__2__1">
+    <inertial>
+      <origin xyz="-3.0977954502964256e-07 2.3531664050668866e-07 0.03122702702702701" rpy="0 0 0" />
+      <mass value="1.425743103492431" />
+      <inertia ixx="0.000961" iyy="0.000961" izz="0.000626" ixy="-0.0" iyz="-0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.084409 -0.138827 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.084409 -0.138827 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="drive_motor__v1__3__1">
+    <inertial>
+      <origin xyz="-3.097795436869666e-07 2.3531664164466726e-07 0.031227027027027017" rpy="0 0 0" />
+      <mass value="1.425743103492431" />
+      <inertia ixx="0.000961" iyy="0.000961" izz="0.000626" ixy="0.0" iyz="-0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.019409 -0.203827 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.019409 -0.203827 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="drive_motor__v1__4__1">
+    <inertial>
+      <origin xyz="-3.097795514550583e-07 2.3531663481679566e-07 0.03122702702702701" rpy="0 0 0" />
+      <mass value="1.425743103492431" />
+      <inertia ixx="0.000961" iyy="0.000961" izz="0.000626" ixy="-0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.419409 0.196173 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__4__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.419409 0.196173 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__4__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="drive_motor__v1__5__1">
+    <inertial>
+      <origin xyz="-3.0977955073341334e-07 2.3531663528864044e-07 0.03122702702702701" rpy="0 0 0" />
+      <mass value="1.425743103492431" />
+      <inertia ixx="0.000961" iyy="0.000961" izz="0.000626" ixy="-0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.354409 0.131173 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__5__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.354409 0.131173 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__5__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="drive_motor__v1__6__1">
+    <inertial>
+      <origin xyz="-3.097795462370101e-07 2.353166357882408e-07 0.031227027027027003" rpy="0 0 0" />
+      <mass value="1.425743103492431" />
+      <inertia ixx="0.000961" iyy="0.000961" izz="0.000626" ixy="0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.354409 -0.138827 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__6__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.354409 -0.138827 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__6__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="drive_motor__v1__7__1">
+    <inertial>
+      <origin xyz="-3.0977954551536513e-07 2.3531663467801778e-07 0.031227027027027003" rpy="0 0 0" />
+      <mass value="1.425743103492431" />
+      <inertia ixx="0.000961" iyy="0.000961" izz="0.000626" ixy="-0.0" iyz="-0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.419409 -0.203827 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__7__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.419409 -0.203827 -0.022" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/drive_motor__v1__7__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_support_v1_1">
+    <inertial>
+      <origin xyz="-3.0977959216554884e-07 2.353166372592863e-07 -0.04989420869393574" rpy="0 0 0" />
+      <mass value="1.0261940915212735" />
+      <inertia ixx="0.002445" iyy="0.002467" izz="0.001361" ixy="-0.0" iyz="-0.0" ixz="-0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.049409 0.166173 -0.009" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_support_v1_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="blue" />
+    </visual>
+    <collision>
+      <origin xyz="-0.049409 0.166173 -0.009" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_support_v1_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_support_v1__1__1">
+    <inertial>
+      <origin xyz="-3.097795932549552e-07 2.3531663492781796e-07 -0.04989420869393574" rpy="0 0 0" />
+      <mass value="1.0261940915212735" />
+      <inertia ixx="0.002445" iyy="0.002467" izz="0.001361" ixy="-0.0" iyz="-0.0" ixz="-0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.389409 0.166173 -0.009" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_support_v1__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="blue" />
+    </visual>
+    <collision>
+      <origin xyz="-0.389409 0.166173 -0.009" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_support_v1__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_support_v1__2__1">
+    <inertial>
+      <origin xyz="-3.097795878703735e-07 2.3531663520537371e-07 -0.04989420869393576" rpy="0 0 0" />
+      <mass value="1.0261940915212735" />
+      <inertia ixx="0.002445" iyy="0.002467" izz="0.001361" ixy="-0.0" iyz="-0.0" ixz="-0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.389409 -0.173827 -0.009" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_support_v1__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="blue" />
+    </visual>
+    <collision>
+      <origin xyz="-0.389409 -0.173827 -0.009" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_support_v1__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_support_v1__3__1">
+    <inertial>
+      <origin xyz="-3.097795864340225e-07 2.3531664117282247e-07 -0.04989420869393574" rpy="0 0 0" />
+      <mass value="1.0261940915212735" />
+      <inertia ixx="0.002445" iyy="0.002467" izz="0.001361" ixy="-0.0" iyz="-0.0" ixz="-0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.049409 -0.173827 -0.009" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_support_v1__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="blue" />
+    </visual>
+    <collision>
+      <origin xyz="-0.049409 -0.173827 -0.009" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_support_v1__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel__v1_1">
+    <inertial>
+      <origin xyz="-3.0977960308736785e-07 0.02500023531663728 0.0" rpy="0 0 0" />
+      <mass value="6.620072031891864" />
+      <inertia ixx="0.011086" iyy="0.019414" izz="0.011086" ixy="-0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.049409 0.191173 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel__v1_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="yellow" />
+    </visual>
+    <collision>
+      <origin xyz="-0.049409 0.191173 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel__v1_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel__v1__1__1">
+    <inertial>
+      <origin xyz="-3.0977960424616313e-07 0.025000235316635033 0.0" rpy="0 0 0" />
+      <mass value="6.620072031891864" />
+      <inertia ixx="0.011086" iyy="0.019414" izz="0.011086" ixy="-0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.389409 0.191173 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel__v1__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="yellow" />
+    </visual>
+    <collision>
+      <origin xyz="-0.389409 0.191173 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel__v1__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel__v1__2__1">
+    <inertial>
+      <origin xyz="-3.097795990281149e-07 0.0250002353166352 -1.3877787807814457e-17" rpy="0 0 0" />
+      <mass value="6.620072031891864" />
+      <inertia ixx="0.011086" iyy="0.019414" izz="0.011086" ixy="0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.389409 -0.148827 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel__v1__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="yellow" />
+    </visual>
+    <collision>
+      <origin xyz="-0.389409 -0.148827 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel__v1__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel__v1__3__1">
+    <inertial>
+      <origin xyz="-3.097795975640083e-07 0.02500023531664114 0.0" rpy="0 0 0" />
+      <mass value="6.620072031891864" />
+      <inertia ixx="0.011086" iyy="0.019414" izz="0.011086" ixy="-0.0" iyz="-0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.049409 -0.148827 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel__v1__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="yellow" />
+    </visual>
+    <collision>
+      <origin xyz="-0.049409 -0.148827 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel__v1__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_grip__v1_1">
+    <inertial>
+      <origin xyz="-3.097795553130833e-07 0.025000235316637254 -1.3877787807814457e-17" rpy="0 0 0" />
+      <mass value="0.955633215313847" />
+      <inertia ixx="0.003072" iyy="0.005746" izz="0.003072" ixy="-0.0" iyz="-0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.049409 0.191173 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_grip__v1_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.049409 0.191173 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_grip__v1_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_grip__v1__1__1">
+    <inertial>
+      <origin xyz="-3.097795564510619e-07 0.025000235316634978 -1.3877787807814457e-17" rpy="0 0 0" />
+      <mass value="0.955633215313847" />
+      <inertia ixx="0.003072" iyy="0.005746" izz="0.003072" ixy="-0.0" iyz="-0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.389409 0.191173 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_grip__v1__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.389409 0.191173 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_grip__v1__1__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_grip__v1__3__1">
+    <inertial>
+      <origin xyz="-3.0977955128852486e-07 0.025000235316635172 -2.7755575615628914e-17" rpy="0 0 0" />
+      <mass value="0.955633215313847" />
+      <inertia ixx="0.003072" iyy="0.005746" izz="0.003072" ixy="0.0" iyz="0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.389409 -0.148827 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_grip__v1__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.389409 -0.148827 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_grip__v1__3__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wheel_grip__v1__2__1">
+    <inertial>
+      <origin xyz="-3.097795497897238e-07 0.025000235316641112 -1.3877787807814457e-17" rpy="0 0 0" />
+      <mass value="0.955633215313847" />
+      <inertia ixx="0.003072" iyy="0.005746" izz="0.003072" ixy="-0.0" iyz="0.0" ixz="-0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.049409 -0.148827 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_grip__v1__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="black" />
+    </visual>
+    <collision>
+      <origin xyz="-0.049409 -0.148827 0.096" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/wheel_grip__v1__2__1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="Upper_plate_v2_1">
+    <inertial>
+      <origin xyz="-3.0977938622611667e-07 0.25000023531663407 0.04549999999999996" rpy="0 0 0" />
+      <mass value="4.842558817483777" />
+      <inertia ixx="0.061754" iyy="0.061754" izz="0.123488" ixy="-0.0" iyz="-0.0" ixz="0.0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.219409 0.246173 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/Upper_plate_v2_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="green" />
+    </visual>
+    <collision>
+      <origin xyz="-0.219409 0.246173 -0.019" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/Upper_plate_v2_1.stl"
+          scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="lidar_camera_support_link">
+    <visual>
+      <geometry>
+        <box size="0.12 0.12 0.06" />
+      </geometry>
+      <material name="blue" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.12 0.12 0.06" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5" />
+      <inertia ixx="0.02" ixy="0.0" ixz="0.0" iyy="0.02" iyz="0.0" izz="0.02" />
+    </inertial>
+  </link>
+
+  <xacro:sensor_d435 parent="lidar_camera_support_link">
+    <origin xyz="0.07 0 0.015" rpy="0 0 0" />
+  </xacro:sensor_d435>
+
+  <link name="velodyne_base_link">
+    <inertial>
+      <mass value="0.83" />
+      <origin xyz="0 0 0.03585" />
+      <inertia ixx="${(0.83 * (3.0*0.0516*0.0516 + 0.0717*0.0717)) / 12.0}" ixy="0" ixz="0"
+        iyy="${(0.83 * (3.0*0.0516*0.0516 + 0.0717*0.0717)) / 12.0}" iyz="0"
+        izz="${0.5 * 0.83 * (0.0516*0.0516)}" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/VLP-16/VLP-16_base_1.dae" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/VLP-16/VLP-16_base_2.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.03585" />
+      <geometry>
+        <cylinder radius="0.0516" length="0.0717" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="velodyne">
+    <inertial>
+      <mass value="0.01" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.0377" />
+      <geometry>
+        <mesh filename="package://swerve_robot_description/meshes/VLP-16/VLP-16_scan.dae" />
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- GAZEBO LIDAR Plugin -->
+  <gazebo reference="velodyne">
+    <sensor name="laser" type="ray">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>false</visualize>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14</min_angle>
+            <max_angle>3.14</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.3</min>
+          <max>4.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <argument>--ros-args --remap ~/out:=scan</argument>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>velodyne</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <joint name="lidar_camera_support_joint" type="fixed">
+    <origin xyz="0.0 0.25 0.0715" />
+    <parent link="Upper_plate_v2_1" />
+    <child link="lidar_camera_support_link" />
+  </joint>
+
+  <joint name="lidar_base_mount_joint" type="fixed">
+    <origin xyz="0 0 0.0225" rpy="0 0 0" />
+    <parent link="lidar_camera_support_link" />
+    <child link="velodyne_base_link" />
+  </joint>
+
+  <joint name="velodyne_base_scan_joint" type="fixed">
+    <origin xyz="0 0 0.0377" rpy="0 0 0" />
+    <parent link="velodyne_base_link" />
+    <child link="velodyne" />
+  </joint>
+
+  <joint name="base_joint" type="fixed">
+    <origin xyz="-0.219409 0 0.1697" rpy="0 0 0" />
+    <parent link="base_footprint" />
+    <child link="base_link" />
+  </joint>
+
+  <joint name="Rigid 1" type="fixed">
+    <origin xyz="-0.030591 -0.246173 0.019" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="base_plate__v2_1" />
+  </joint>
+
+  <joint name="Rigid 2" type="fixed">
+    <origin xyz="-0.030591 0.253827 0.019" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="base_plate__v2__1__1" />
+  </joint>
+
+  <joint name="Rigid 3" type="fixed">
+    <origin xyz="0.469409 -0.246173 0.019" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="base_plate__v2__2__1" />
+  </joint>
+
+  <joint name="Rigid 4" type="fixed">
+    <origin xyz="0.469409 0.253827 0.019" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="base_plate__v2__3__1" />
+  </joint>
+
+  <joint name="Rigid 5" type="fixed">
+    <origin xyz="0.05 0.05 0.003" rpy="0 0 0" />
+    <parent link="base_plate__v2_1" />
+    <child link="drive_motor__v1_1" />
+  </joint>
+
+  <joint name="Rigid 6" type="fixed">
+    <origin xyz="0.115 0.115 0.003" rpy="0 0 0" />
+    <parent link="base_plate__v2_1" />
+    <child link="drive_motor__v1__1__1" />
+  </joint>
+
+  <joint name="Rigid 7" type="fixed">
+    <origin xyz="0.115 -0.115 0.003" rpy="0 0 0" />
+    <parent link="base_plate__v2__1__1" />
+    <child link="drive_motor__v1__2__1" />
+  </joint>
+
+  <joint name="Rigid 8" type="fixed">
+    <origin xyz="0.05 -0.05 0.003" rpy="0 0 0" />
+    <parent link="base_plate__v2__1__1" />
+    <child link="drive_motor__v1__3__1" />
+  </joint>
+
+  <joint name="Rigid 9" type="fixed">
+    <origin xyz="-0.05 0.05 0.003" rpy="0 0 0" />
+    <parent link="base_plate__v2__2__1" />
+    <child link="drive_motor__v1__4__1" />
+  </joint>
+
+  <joint name="Rigid 10" type="fixed">
+    <origin xyz="-0.115 0.115 0.003" rpy="0 0 0" />
+    <parent link="base_plate__v2__2__1" />
+    <child link="drive_motor__v1__5__1" />
+  </joint>
+
+  <joint name="Rigid 11" type="fixed">
+    <origin xyz="-0.115 -0.115 0.003" rpy="0 0 0" />
+    <parent link="base_plate__v2__3__1" />
+    <child link="drive_motor__v1__6__1" />
+  </joint>
+
+  <joint name="Rigid 12" type="fixed">
+    <origin xyz="-0.05 -0.05 0.003" rpy="0 0 0" />
+    <parent link="base_plate__v2__3__1" />
+    <child link="drive_motor__v1__7__1" />
+  </joint>
+
+  <joint name="TR_Wheel_Steer" type="continuous">
+    <origin xyz="0.08 0.08 -0.01" rpy="0 0 0" />
+    <parent link="base_plate__v2_1" />
+    <child link="wheel_support_v1_1" />
+    <axis xyz="-0.0 -0.0 -1.0" />
+  </joint>
+
+  <joint name="TL_Wheel_Steer" type="continuous">
+    <origin xyz="-0.08 0.08 -0.01" rpy="0 0 0" />
+    <parent link="base_plate__v2__2__1" />
+    <child link="wheel_support_v1__1__1" />
+    <axis xyz="0.0 -0.0 -1.0" />
+  </joint>
+
+  <joint name="BL_Wheel_Steer" type="continuous">
+    <origin xyz="-0.08 -0.08 -0.01" rpy="0 0 0" />
+    <parent link="base_plate__v2__3__1" />
+    <child link="wheel_support_v1__2__1" />
+    <axis xyz="0.0 0.0 -1.0" />
+  </joint>
+
+  <joint name="BR_Wheel_Steer" type="continuous">
+    <origin xyz="0.08 -0.08 -0.01" rpy="0 0 0" />
+    <parent link="base_plate__v2__1__1" />
+    <child link="wheel_support_v1__3__1" />
+    <axis xyz="-0.0 0.0 -1.0" />
+  </joint>
+
+  <joint name="TR_Wheel_Drive" type="continuous">
+    <origin xyz="0.0 -0.025 -0.105" rpy="0 0 0" />
+    <parent link="wheel_support_v1_1" />
+    <child link="wheel__v1_1" />
+    <axis xyz="0.0 1.0 -0.0" />
+  </joint>
+
+  <joint name="TL_Wheel_Drive" type="continuous">
+    <origin xyz="0.0 -0.025 -0.105" rpy="0 0 0" />
+    <parent link="wheel_support_v1__1__1" />
+    <child link="wheel__v1__1__1" />
+    <axis xyz="0.0 1.0 -0.0" />
+  </joint>
+
+  <joint name="BL_Wheel_Drive" type="continuous">
+    <origin xyz="0.0 -0.025 -0.105" rpy="0 0 0" />
+    <parent link="wheel_support_v1__2__1" />
+    <child link="wheel__v1__2__1" />
+    <axis xyz="0.0 1.0 0.0" />
+  </joint>
+
+  <joint name="BR_Wheel_Drive" type="continuous">
+    <origin xyz="0.0 -0.025 -0.105" rpy="0 0 0" />
+    <parent link="wheel_support_v1__3__1" />
+    <child link="wheel__v1__3__1" />
+    <axis xyz="0.0 1.0 0.0" />
+  </joint>
+
+  <joint name="Rigid 21" type="fixed">
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+    <parent link="wheel__v1_1" />
+    <child link="wheel_grip__v1_1" />
+  </joint>
+
+  <joint name="Rigid 22" type="fixed">
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+    <parent link="wheel__v1__1__1" />
+    <child link="wheel_grip__v1__1__1" />
+  </joint>
+
+  <joint name="Rigid 23" type="fixed">
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+    <parent link="wheel__v1__2__1" />
+    <child link="wheel_grip__v1__3__1" />
+  </joint>
+
+  <joint name="Rigid 24" type="fixed">
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+    <parent link="wheel__v1__3__1" />
+    <child link="wheel_grip__v1__2__1" />
+  </joint>
+
+  <joint name="Rigid 26" type="fixed">
+    <origin xyz="0.219409 -0.246173 0.019" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Upper_plate_v2_1" />
+  </joint>
+
+
+</robot>

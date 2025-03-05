@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- <gazebo reference="wheel_grip__v1_1"> -->
+    <gazebo reference="wheel_grip__v1__3__1">
+        <mu1>100000000000000.0</mu1>
+        <nu2>100000000000000.0</nu2>
+        <kp>1000000000000.0</kp>
+        <kd>10.0</kd>
+        <minDepth>0.001</minDepth>
+        <maxVel>0.1</maxVel>
+        <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <!-- <gazebo reference="wheel_grip__v1__1__1"> -->
+    <gazebo reference="wheel_grip__v1__2__1">
+        <mu1>100000000000000.0</mu1>
+        <nu2>100000000000000.0</nu2>
+        <kp>1000000000000.0</kp>
+        <kd>10.0</kd>
+        <minDepth>0.001</minDepth>
+        <maxVel>0.1</maxVel>
+        <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <!-- <gazebo reference="wheel_grip__v1__3__1"> -->
+    <gazebo reference="wheel_grip__v1_1">
+        <mu1>100000000000000.0</mu1>
+        <nu2>100000000000000.0</nu2>
+        <kp>1000000000000.0</kp>
+        <kd>10.0</kd>
+        <minDepth>0.001</minDepth>
+        <maxVel>0.1</maxVel>
+        <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <!-- <gazebo reference="wheel_grip__v1__2__1"> -->
+    <gazebo reference="wheel_grip__v1__1__1">
+        <mu1>100000000000000.0</mu1>
+        <nu2>100000000000000.0</nu2>
+        <kp>1000000000000.0</kp>
+        <kd>10.0</kd>
+        <minDepth>0.001</minDepth>
+        <maxVel>0.1</maxVel>
+        <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <!-- ROS 2 Control -->
+    <gazebo>
+        <!-- ROS 2 Humble -->
+        <xacro:if value="$(arg is_ignition)">
+            <plugin filename="ign_ros2_control-system"
+                name="ign_ros2_control::IgnitionROS2ControlPlugin">
+                <parameters>$(find swerve_robot_controller)/config/swerve_robot_controllers.yaml</parameters>
+            </plugin>
+        </xacro:if>
+
+        <!-- ROS 2 Iron or above -->
+        <xacro:unless value="$(arg is_ignition)">
+            <plugin filename="gz_ros2_control-system"
+                name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+                <parameters>$(find swerve_robot_controller)/config/swerve_robot_controllers.yaml</parameters>
+            </plugin>
+        </xacro:unless>
+    </gazebo>
+
+</robot>
