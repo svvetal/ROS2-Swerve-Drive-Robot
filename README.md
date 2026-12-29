@@ -2,12 +2,29 @@
 
 A four-wheel swerve-drive robot in ROS 2: a C++ controller that steers and drives each wheel independently, a full robot model, and a Gazebo simulation with sensors.
 
+![The robot driving forward, sideways, diagonally and while spinning, in Gazebo and RViz](docs/media/swerve_demo.gif)
+
+The same drive in Gazebo (left) and RViz (right), played at 1.5× speed. RViz shows the lidar points in orange, the depth camera's view and the path driven in blue. Its robot position comes from Gazebo, not from the controller's odometry. [Full video](docs/media/swerve_demo.mp4)
+
+## CAD
+
+![Exploded view of the robot](docs/media/cad_exploded.gif)
+
+| File | What it is |
+|---|---|
+| [`cad/swerve_robot_assembly.stl`](cad/swerve_robot_assembly.stl) | The full robot, 500 × 500 mm (opens in GitHub's 3D viewer) |
+| [`cad/swerve_module.stl`](cad/swerve_module.stl) | One swerve module: wheel, tyre, support, base plate and two motors |
+| [`swerve_robot_description/meshes2.0`](swerve_robot_description/meshes2.0) | Every part as a separate STL |
+
+All STL files are in millimetres. The assembly leaves out the depth camera. [CAD video](docs/media/cad_exploded.mp4)
+
 ## What's inside
 
 | Package | Contents |
 |---|---|
 | `swerve_robot_controller` | C++ swerve controller, `ros2_control` configuration and joystick teleoperation |
 | `swerve_robot_description` | URDF/Xacro model, meshes, RViz configuration and Gazebo launch files |
+| `cad` | STL files of the assembled robot and one swerve module |
 
 ## How it works
 
