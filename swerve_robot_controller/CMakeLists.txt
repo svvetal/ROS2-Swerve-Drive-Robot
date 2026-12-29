@@ -10,12 +10,13 @@ find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
 include_directories(include)
 include_directories(${EIGEN3_INCLUDE_DIR})
 
 add_executable(swerve_controller src/swerve_controller.cpp)
-ament_target_dependencies(swerve_controller rclcpp geometry_msgs std_msgs ${Eigen_LIBRARIES} tf2 tf2_ros tf2_geometry_msgs nav_msgs)
+ament_target_dependencies(swerve_controller rclcpp geometry_msgs std_msgs ${Eigen_LIBRARIES} tf2 tf2_ros tf2_geometry_msgs nav_msgs sensor_msgs)
 
 install(
   DIRECTORY include
